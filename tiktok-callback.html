@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok authorisation — Dae Ji Jib</title>
+<meta name="robots" content="noindex">
+<!--
+  The redirect target for the TikTok Login Kit flow. Added 21 August 2026.
+
+  WHY THIS EXISTS AT ALL: TIKTOK REFUSES http://localhost AS A REDIRECT URI.
+  The obvious design for a one-off, machine-local OAuth is a loopback server that catches the
+  redirect itself — which is what tools/performance/index.mjs `tiktok-auth` does by default and
+  what every other platform accepts. TikTok does not, so the code has to land somewhere public.
+
+  This page IS that somewhere, and it does the least possible: it reads `code` out of the query
+  string and shows it. Nothing is sent anywhere. There is no script call home, no analytics, no
+  storage. The exchange for a refresh token happens on the DJJ machine, because that is the step
+  that needs the client secret and a secret has no business being in a page anyone can read.
+
+  It is not linked from anywhere and carries noindex. Landing here without a code is meaningless,
+  and the page says so rather than showing an empty box.
+-->
+<style>
+  :root {
+    --neon-red: #FA0206;
+    --charcoal: #000000;
+    --white: #FFFFFF;
+    --cream: #F7F3E3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--charcoal);
+    color: var(--white);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Khmer", Roboto, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; }
+  h1 { font-size: clamp(1.6rem, 5vw, 2.25rem); line-height: 1.15; margin: 0 0 0.5rem; }
+  .rule { width: 3.5rem; height: 4px; background: var(--neon-red); margin: 1.25rem 0 2rem; border: 0; }
+  p { margin: 0 0 1rem; }
+  .lead { color: var(--cream); }
+  code, .code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.95rem;
+  }
+  .box {
+    background: #111;
+    border: 1px solid #2b2b2b;
+    padding: 1rem 1.1rem;
+    margin: 0 0 1rem;
+    word-break: break-all;
+  }
+  .box.cmd { color: var(--cream); }
+  button {
+    font: inherit;
+    background: var(--neon-red);
+    color: var(--white);
+    border: 0;
+    padding: 0.6rem 1.1rem;
+    cursor: pointer;
+  }
+  button:hover { background: var(--white); color: var(--charcoal); }
+  .muted { color: #9a9a9a; font-size: 0.9rem; }
+  .warn { color: var(--neon-red); }
+</style>
+</head>
+<body>
+<main>
+  <h1>TikTok authorisation</h1>
+  <hr class="rule">
+  <div id="out"></div>
+  <p class="muted">Dae Ji Jib · this page shows the code and sends it nowhere. The exchange happens
+  on the shop computer, because that step needs the client secret.</p>
+</main>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = q.get('code');
+  var err = q.get('error');
+  var desc = q.get('error_description');
+  var state = q.get('state');
+  var out = document.getElementById('out');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  if (err) {
+    out.innerHTML = '<p class="warn"><strong>TikTok returned an error.</strong></p>' +
+      '<div class="box code">' + esc(err) + (desc ? ' — ' + esc(desc) : '') + '</div>' +
+      '<p>Nothing was authorised. Start the flow again from the terminal.</p>';
+    return;
+  }
+
+  if (!code) {
+    out.innerHTML = '<p class="lead">Nothing to show.</p>' +
+      '<p>This page is the redirect target for authorising the Dae Ji Jib TikTok account, and it ' +
+      'only means anything when TikTok sends you here. Opening it directly does nothing.</p>';
+    return;
+  }
+
+  // The code is single-use and short-lived. Saying so on the page is the difference between one
+  // retry and a confused ten minutes, because a second attempt with the same code fails with an
+  // error that does not mention either fact.
+  out.innerHTML =
+    '<p class="lead"><strong>Authorised.</strong> Copy this code and paste it into the terminal.</p>' +
+    '<div class="box code" id="code">' + esc(code) + '</div>' +
+    '<p><button id="copy" type="button">Copy code</button></p>' +
+    '<p>Then run, in <code>marketing/tools/performance/</code>:</p>' +
+    '<div class="box cmd code">node index.mjs tiktok-auth --code &lt;paste&gt;</div>' +
+    '<p class="muted"><strong>Use it straight away.</strong> The code works once and expires within ' +
+    'minutes. If the exchange fails, do not retry the same code — authorise again for a fresh one.</p>' +
+    (state ? '<p class="muted">state: <span class="code">' + esc(state) + '</span></p>' : '');
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var btn = this;
+    navigator.clipboard.writeText(code).then(function () {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy code'; }, 1800);
+    }, function () {
+      btn.textContent = 'Select it by hand';
+    });
+  });
+})();
+</script>
+</body>
+</html>
