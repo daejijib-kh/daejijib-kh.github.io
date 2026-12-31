@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — Dae Ji Jib</title>
-<meta name="description" content="Privacy policy for the internal read-only tools Dae Ji Jib uses to read its own social accounts.">
+<meta name="description" content="Privacy policy for Dae Ji Jib's internal tools: the read-only marketing tools, and DJJ Hiring, which keeps track of job applications.">
 <!--
   The rendered copy of ../PRIVACY.md. That file is the source — edit it there first, then
   mirror the change here, and update BOTH dates. A policy that disagrees with itself across
   two locations is worse than one location.
 
   ONE POLICY FOR EVERY TOOL, not one per platform. It began as the Pinterest reader's and was
-  broadened on 21 August 2026 when the TikTok app needed one. Two near-identical policies at
+  broadened on 21 August 2026 when the TikTok app needed one, and on 31 December 2026 to the
+  hiring tool (DJJ Hiring), whose Google sign-in needs a published policy. Two near-identical policies at
   two addresses drift apart; one that names each tool does not.
 
   Marketing palette from brand/palette.md, matching index.html. Reading copy is set on a
@@ -48,6 +49,22 @@
     color: var(--neon-red);
     margin: 2.5rem 0 0.75rem;
   }
+  h2.part {
+    font-size: 1.5rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--white);
+    margin: 3.5rem 0 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--neon-red);
+    margin: 2rem 0 0.5rem;
+  }
   .meta { color: var(--cream); opacity: 0.7; font-size: 0.9375rem; margin: 0 0 2rem; }
   .rule { width: 3.5rem; height: 4px; background: var(--neon-red); margin: 0 0 2rem; border: 0; }
   p, li { margin: 0 0 1rem; }
@@ -69,18 +86,24 @@
   <a class="back" href="index.html">← Dae Ji Jib</a>
 
   <h1>Privacy Policy</h1>
-  <p class="meta"><strong>Dae Ji Jib</strong> · Last updated 21 August 2026</p>
+  <p class="meta"><strong>Dae Ji Jib</strong> · Last updated 31 December 2026</p>
   <hr class="rule">
 
   <p>Dae Ji Jib is a restaurant in Phnom Penh, Cambodia. This policy covers the small internal
-  tools its marketing team uses to read Dae Ji Jib's own accounts on other platforms.</p>
+  tools Dae Ji Jib uses in two areas:</p>
+  <ol>
+    <li><strong>Marketing:</strong> reading Dae Ji Jib's own accounts on other platforms.</li>
+    <li><strong>Hiring:</strong> keeping track of people who apply to work at Dae Ji Jib
+      (<a href="#hiring">part 2, below</a>).</li>
+  </ol>
 
   <p><strong>None of them is a public product.</strong> They have no users other than Dae Ji Jib
-  staff, no accounts, no sign-up and no user-facing interface. They are run from a computer owned
-  by the business.</p>
+  staff, no accounts, no sign-up and no public interface.</p>
 
-  <p><strong>All of them are read-only.</strong> None creates, edits, deletes, schedules or
-  publishes anything on any platform, and none spends money.</p>
+  <h2 class="part">Part 1: marketing tools</h2>
+  <p>The marketing tools are run from a computer owned by the business. <strong>All of them are
+  read-only.</strong> None creates, edits, deletes, schedules or publishes anything on any
+  platform, and none spends money. The sections from here to part 2 are about these tools only.</p>
 
   <h2>DJJ Inspo Reader — Pinterest</h2>
   <p>Reads the Pinterest boards belonging to the Dae Ji Jib Pinterest account, and boards that
@@ -109,7 +132,7 @@
   paid for can be told apart from posts that were not.</p>
   <p>It does not read anyone else's account, and it has no ability to post, delete or advertise.</p>
 
-  <h2>What none of them accesses</h2>
+  <h2>What the marketing tools never access</h2>
   <p>Other people's accounts. Direct messages. Followers' personal details. Payment information.
   Anything belonging to any account other than Dae Ji Jib's own.</p>
 
@@ -135,13 +158,87 @@
   <p>Access can be revoked at any time by removing the app's authorisation in the relevant
   Dae Ji Jib account settings, which stops all further access immediately.</p>
 
-  <h2>Children</h2>
-  <p>The tools are not directed at children and collect nothing from them.</p>
+  <h2 class="part" id="hiring">Part 2: DJJ Hiring (job applications)</h2>
+  <p>When someone applies to work at Dae Ji Jib, their CV usually reaches one of our managers:
+  handed in, sent by message, or passed on by a member of staff who knows them. The manager
+  forwards it to <strong>DJJ Hiring</strong>, a Telegram bot that only people in Dae Ji Jib's managers' group can use.
+  It records the application in a spreadsheet so the right manager can contact the candidate and
+  keep notes. This part says what that involves.</p>
 
-  <h2>Changes</h2>
+  <h3>What is collected</h3>
+  <ul>
+    <li><strong>The CV or application itself</strong>, as sent: photos, PDF or Word files,
+      including any reference letters sent with it.</li>
+    <li><strong>What is read from it:</strong> name, the job(s) applied for, which of our stores,
+      whether full- or part-time, preferred shift, when they can start, phone numbers, email,
+      Telegram and other contact handles, where they live, languages, a short summary of
+      experience, and the text of the CV so it can be searched.</li>
+    <li><strong>What our managers add:</strong> who sent the CV in, the stage of the application,
+      notes from calls and interviews, and dates.</li>
+  </ul>
+  <p>We do not record age, date of birth, gender, marital status, religion, ethnicity or identity
+  numbers in the spreadsheet's columns. If a candidate wrote them on their CV, they remain in the
+  CV file and in a hidden copy of its text kept for searching, and are not used.</p>
+
+  <h3>Where it is kept</h3>
+  <ul>
+    <li><strong>Google Drive and Google Sheets</strong>, in Dae Ji Jib's business Google account:
+      the files in a "DJJ Hiring" folder, the details in one spreadsheet.</li>
+    <li><strong>Telegram</strong> carries the files from the manager to the bot, as for any
+      Telegram message. The bot replies with a short summary (name, job, store and links), and
+      posts the same summary in our managers' Telegram group. Those messages stay in those
+      chats.</li>
+    <li><strong>A Dae Ji Jib server</strong> (DigitalOcean, Singapore) runs the bot. It keeps a CV
+      only while it is being read, then deletes its copy. For a day after a CV is filed it keeps
+      what it needs to undo that filing.</li>
+  </ul>
+
+  <h3>How it is read</h3>
+  <p>To save our managers typing, each CV is read by <strong>Claude</strong>, an AI model made by
+  Anthropic, which returns the details listed above. Claude is given the CV and nothing else: it
+  cannot open other files, browse the web or take any action. The account it runs under is set so
+  that what it reads is <strong>not used to train AI models</strong>. Anthropic's own privacy
+  policy covers its handling.</p>
+  <p><strong>No decision about a candidate is made automatically.</strong> The tool files the
+  application and reads out the details; people at Dae Ji Jib decide who to contact, interview
+  and hire.</p>
+
+  <h3>Google account access</h3>
+  <p>The bot signs in to Dae Ji Jib's own Google account with the narrowest Drive permission there
+  is (<strong>drive.file</strong>): it can see and change <strong>only the files and folders it
+  created itself</strong>: the hiring folder, the CVs in it and the spreadsheet. It cannot see
+  anything else in the account, and it never signs in to anyone else's Google account.</p>
+  <p>Dae Ji Jib's use and transfer of information received from Google APIs adheres to the
+  <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services
+  User Data Policy</a>, including the Limited Use requirements. In particular, information from
+  Google APIs is not sold, not used for advertising, and not used to develop, improve or train
+  generalised AI or machine learning models.</p>
+
+  <h3>Who sees it</h3>
+  <p>Dae Ji Jib's owners, the managers who hire for our two stores, and the administrative
+  assistant who helps screen applications. Nobody else. It is never sold, published, or shared
+  with another company except the service providers named above (Google, Telegram, DigitalOcean,
+  Anthropic), only to do what is described here.</p>
+
+  <h3>How long it is kept</h3>
+  <p><strong>24 months</strong> from when the application arrives, then deleted, unless the
+  candidate asks us to delete it sooner. If someone is hired, what is needed for their employment
+  moves to their staff file and the hiring record is deleted on the same schedule. When a file is
+  deleted it first goes to Google Drive's trash, which empties itself after 30 days.</p>
+
+  <h3>Your choices</h3>
+  <p>Anyone who has applied can ask us what we hold about them, ask us to correct it, or ask us to
+  delete it, by writing to <a href="mailto:daejijib.kh@gmail.com">daejijib.kh@gmail.com</a>. We
+  will reply within 30 days. Deleting an application does not affect any later application.</p>
+
+  <h2 class="part">Children</h2>
+  <p>The marketing tools are not directed at children and collect nothing from them. We do not
+  knowingly keep applications from anyone under the minimum working age under Cambodian law.</p>
+
+  <h2 class="part">Changes</h2>
   <p>Any change to this policy will be published at this address with an updated date above.</p>
 
-  <h2>Contact</h2>
+  <h2 class="part">Contact</h2>
   <p>Questions about this policy: <a href="mailto:daejijib.kh@gmail.com">daejijib.kh@gmail.com</a></p>
 
   <footer>
